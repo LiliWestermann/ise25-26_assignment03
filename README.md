@@ -68,3 +68,19 @@ Update title and description:
 ```shell
 curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
 ```
+
+## Documentation excercise 3.2 (c)
+
+docker run -d -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:17-alpine
+5cd21e7b5a568339514e405e150665e44e8f72890c4081b63cd6e2d841401c72
+
+cd application
+
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+
+curl http://localhost:8080/api/pos
+
+curl --header "Content-Type: application/json" --request POST --data '{"name":"Bäckerei Kohlmann GmbH","description":"2,3 S
+terne bei Google Bewertungen","type":"BAKERY","campus":"INF","street":"Im Neunheimer Feld","houseNumber":"370","postalCode":69120,"city":"Heidelberg"}' http://localhost:8080/api/pos
+
+curl http://localhost:8080/api/pos/5
